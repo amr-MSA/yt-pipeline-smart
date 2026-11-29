@@ -1,13 +1,5 @@
 {
   "version": 1,
-  "date": "2026-11-28",
-  "clips": [
-    {
-      "queue_id": "7acb37e2048df0fa2776a483",
-      "clip_index": 0,
-      "status": "failed_retryable",
-      "retry_after_date": "2026-11-29",
-      "retry_attempted": false
-    }
-  ]
+  "date": "2026-11-29",
+  "clips": []
 }

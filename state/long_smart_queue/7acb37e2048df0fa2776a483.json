@@ -34,13 +34,11 @@
         "قضايا حرب اليمن",
         "أسلحة أمريكية اليمن"
       ],
-      "status": "failed_retryable",
-      "youtube_url": null,
+      "status": "published",
+      "youtube_url": "https://youtu.be/_iI-tuMWhPc",
       "confirmed_failures": 1,
       "last_failure_date": "2026-11-28",
-      "failure_type": "DownloadError",
-      "retry_after_date": "2026-11-29",
-      "retry_attempted": false
+      "failure_type": "DownloadError"
     }
   ]
 }
