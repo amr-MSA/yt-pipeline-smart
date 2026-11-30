@@ -94,11 +94,11 @@ def _original_title(info: dict) -> str | None:
 
 
 def select_short_title(info: dict, source_url: str, item: dict | None = None) -> str:
-    """Use a valid original source title, otherwise the universal safe default.
-
-    ``item`` remains accepted for caller compatibility; custom overrides no longer
-    supersede the user's original-title-or-default rule.
-    """
+    """Use an explicit user title first, then source title, then the safe default."""
+    if item and item.get("title_mode") == "custom":
+        override = str(item.get("title_override") or "").strip()
+        if override:
+            return override[:YOUTUBE_TITLE_MAX].rstrip()
     original = _original_title(info)
     return original[:YOUTUBE_TITLE_MAX].rstrip() if original else SOCIAL_DEFAULT_TITLE
 
