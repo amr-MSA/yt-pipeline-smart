@@ -4,6 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from short_title import combine_original_text, select_short_title
+import fixed_meta
 
 
 class ShortTitleTests(unittest.TestCase):
@@ -64,16 +65,48 @@ class ShortTitleTests(unittest.TestCase):
         self.assertEqual(select_short_title({"description": "A descriptive sentence"}, "https://youtu.be/abc123"), "مقطع اليوم")
         self.assertEqual(select_short_title({}, "https://example.com/watch/123"), "مقطع اليوم")
 
-    def test_custom_override_does_not_supersede_original_or_default(self):
+    def test_custom_override_supersedes_original_or_default(self):
         item = {"title_mode": "custom", "title_override": " عنوان مخصص "}
         self.assertEqual(
             select_short_title(
                 {"title": "Original source title"},
                 "https://example.com/watch/123", item,
             ),
-            "Original source title",
+            "عنوان مخصص",
         )
-        self.assertEqual(select_short_title({}, "https://example.com/watch/123", item), "مقطع اليوم")
+        self.assertEqual(select_short_title({}, "https://example.com/watch/123", item), "عنوان مخصص")
+
+    def test_inline_title_before_url_is_used_as_custom_title(self):
+        item = {"title_mode": "custom", "title_override": "عنوان مقطع"}
+        self.assertEqual(
+            select_short_title(
+                {"title": "Video by account"},
+                "https://www.instagram.com/reel/abc123/",
+                item,
+            ),
+            "عنوان مقطع",
+        )
+
+    def test_username_resolution_uses_url_then_metadata_then_nested_user_then_unknown(self):
+        self.assertEqual(
+            fixed_meta.source_username_from_info({
+                "webpage_url": "https://www.instagram.com/from.url/reel/A/",
+                "uploader": "from_metadata",
+            }),
+            "from.url",
+        )
+        self.assertEqual(
+            fixed_meta.source_username_from_info({"uploader_id": "12345", "uploader": "from_metadata"}),
+            "from_metadata",
+        )
+        self.assertEqual(
+            fixed_meta.source_username_from_info({
+                "uploader_id": "12345",
+                "owner": {"id": "12345", "username": "from_owner"},
+            }),
+            "from_owner",
+        )
+        self.assertEqual(fixed_meta.source_username_from_info({"uploader_id": "12345"}), "Unknown")
 
     def test_caps_selected_title_but_preserves_full_original_metadata(self):
         long_title = "أ" * 130

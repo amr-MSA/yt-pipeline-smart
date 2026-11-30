@@ -126,6 +126,34 @@ class TelegramFifoTests(unittest.TestCase):
         self.assertEqual(commands, [])
         self.assertEqual(reports, [])
 
+    def test_quoted_title_before_link_is_saved_as_custom_title(self):
+        url = "https://www.instagram.com/reel/fixture123/"
+        updates = [{
+            "update_id": 98850,
+            "message": {
+                "text": f'"عنوان مقطع" {url}',
+                "chat": {"id": 123},
+                "message_id": 650,
+                "date": 1793012450,
+            },
+        }]
+        with tempfile.TemporaryDirectory() as state_dir:
+            with (
+                patch.object(telegram_utils, "_fetch_updates", return_value=updates),
+                patch.object(telegram_utils, "load_smart_long_inbox", return_value={}),
+                patch.object(telegram_utils, "save_smart_long_inbox"),
+                patch.object(telegram_utils, "_acknowledge_updates"),
+            ):
+                links, commands, reports = telegram_utils.fetch_all_new_messages(
+                    "unused-test-token", state_dir, "shorts"
+                )
+
+        self.assertEqual(reports, [])
+        self.assertEqual(commands, [])
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["title_mode"], "custom")
+        self.assertEqual(links[0]["title_override"], "عنوان مقطع")
+
     def test_long_queue_report_with_source_url_is_not_reprocessed(self):
         updates = [{
             "update_id": 98766,

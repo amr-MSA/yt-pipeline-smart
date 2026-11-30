@@ -6,7 +6,7 @@
 """
 import os
 import re
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXED_TITLE_PATH = os.path.join(PROJECT_DIR, "assets", "fixed_title.txt")
@@ -15,6 +15,7 @@ FIXED_DESCRIPTION_PATH = os.path.join(PROJECT_DIR, "assets", "fixed_description.
 YOUTUBE_TITLE_MAX = 100
 YOUTUBE_DESCRIPTION_MAX = 4900
 TITLE_HASHTAG_COUNT = 3
+UNKNOWN_USERNAME = "Unknown"
 
 
 def _read_fixed(path: str) -> str:
@@ -82,27 +83,82 @@ def build_final_title(
 
 def _clean_handle(value: str | None) -> str:
     value = unquote(str(value or "")).strip().strip("/")
+    if "://" in value:
+        parsed = urlparse(value)
+        value = parsed.path.strip("/").split("/", 1)[0] if parsed.path else ""
     if value.startswith("@"):
         value = value[1:]
     return value.strip().strip("/")
 
 
-def source_handle_from_info(info: dict | None) -> str:
-    """استخرج handle الحساب من بيانات yt-dlp، لا اسم القناة المعروض فقط."""
-    info = info or {}
-    for key in ("channel_handle", "uploader_id"):
-        value = _clean_handle(info.get(key))
-        if value and not value.startswith("UC"):
-            return value
+def _is_instagram_url(url: str) -> bool:
+    host = (urlparse(str(url or "")).hostname or "").lower().removeprefix("www.")
+    return host == "instagram.com" or host.endswith(".instagram.com")
 
-    for key in ("channel_url", "uploader_url", "webpage_url"):
-        url = str(info.get(key) or "")
-        match = re.search(r"/(?:@|channel/|user/|c/)([^/?#]+)", url)
-        if match:
-            value = _clean_handle(match.group(1))
-            if value and not value.startswith("UC"):
-                return value
+
+def _instagram_handle_from_url(url: str) -> str:
+    if not _is_instagram_url(url):
+        return ""
+    parts = [unquote(part) for part in urlparse(url).path.split("/") if part]
+    if not parts:
+        return ""
+    reserved = {
+        "accounts", "about", "direct", "directory", "emails", "explore",
+        "legal", "press", "privacy", "session", "stories", "tags", "tv",
+        "web", "challenge", "reel", "reels", "p",
+    }
+    candidate = parts[0].lstrip("@")
+    if candidate.lower() in reserved or candidate.isdigit() or not re.fullmatch(
+        r"[A-Za-z0-9._]{1,30}", candidate
+    ):
+        return ""
+    return candidate
+
+
+def _looks_like_username(value: str | None) -> bool:
+    value = _clean_handle(value)
+    return bool(value and not value.isdigit() and re.fullmatch(r"[A-Za-z0-9._]{1,30}", value))
+
+
+def _nested_username(info: dict) -> str:
+    for key in ("user", "owner", "author", "account"):
+        nested = info.get(key)
+        if isinstance(nested, dict):
+            for username_key in ("username", "user_name", "handle", "login"):
+                value = nested.get(username_key)
+                if _looks_like_username(value):
+                    return _clean_handle(value)
     return ""
+
+
+def source_username_from_info(info: dict | None) -> str:
+    """استخرج username بالترتيب: URL، metadata، ربط ID، ثم Unknown."""
+    info = info or {}
+    urls = tuple(str(info.get(key) or "") for key in (
+        "uploader_url", "channel_url", "webpage_url", "original_url"
+    ))
+    for url in urls:
+        value = _instagram_handle_from_url(url) if _is_instagram_url(url) else ""
+        if value:
+            return value
+        match = re.search(r"/(?:@|channel/|user/|c/)([^/?#]+)", url)
+        value = _clean_handle(match.group(1)) if match else ""
+        if value and not value.startswith("UC") and not value.isdigit():
+            return value
+    for key in (
+        "username", "user_name", "uploader", "channel", "handle",
+        "channel_handle", "uploader_id",
+    ):
+        value = _clean_handle(info.get(key))
+        if _looks_like_username(value) and not value.startswith("UC"):
+            return value
+    value = _nested_username(info)
+    return value or UNKNOWN_USERNAME
+
+
+def source_handle_from_info(info: dict | None) -> str:
+    username = source_username_from_info(info)
+    return "" if username == UNKNOWN_USERNAME else username
 
 
 def source_attribution(source_handle: str | None = None, source_url: str | None = None) -> str:
