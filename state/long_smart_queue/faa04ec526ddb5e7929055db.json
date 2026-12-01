@@ -137,8 +137,8 @@
         "ضحايا الحرب",
         "السياسة العسكرية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/H-g7OGkcOcU"
     },
     {
       "type": "shorts",
@@ -162,8 +162,8 @@
         "المثقفين العرب",
         "قتلى الحرب"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/f12xC9y4j44"
     },
     {
       "type": "shorts",
@@ -187,8 +187,8 @@
         "الأزمة السعودية",
         "مصداقية الأخبار"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/U9wVhkr08wk"
     },
     {
       "type": "shorts",
@@ -212,8 +212,8 @@
         "الحكومة السعودية",
         "دماء المدنيين"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/Y-_bdOYz2yo"
     }
   ]
 }
