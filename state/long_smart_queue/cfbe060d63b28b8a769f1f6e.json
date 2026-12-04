@@ -35,8 +35,8 @@
         "المعارضين السوريين",
         "حرب اليمن"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/y_bWUmhsDhI"
     },
     {
       "type": "shorts",
@@ -61,8 +61,8 @@
         "المعتقلين السوريين",
         "صنعاء"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/1_CFTJrhAX4"
     },
     {
       "type": "shorts",
@@ -87,8 +87,8 @@
         "ترسيخ الأمن",
         "الأولويات السورية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/zUdIdBPZYbI"
     },
     {
       "type": "shorts",
@@ -113,8 +113,8 @@
         "معارك صنعاء",
         "مقاتلين أجانب"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/rKX_npceR3I"
     },
     {
       "type": "shorts",
@@ -138,8 +138,8 @@
         "ميدان السبعين",
         "مشروع الجماعة"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/pIySyyQreQs"
     },
     {
       "type": "shorts",
@@ -164,8 +164,8 @@
         "رغبة الانتقام",
         "سنابتشات"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/0HHIQKkHaF4"
     },
     {
       "type": "shorts",
@@ -190,8 +190,8 @@
         "فخ المقاتلين",
         "واشنطن"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/EDIiPYXLUpw"
     }
   ]
 }
