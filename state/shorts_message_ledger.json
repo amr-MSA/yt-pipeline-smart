@@ -347,6 +347,8 @@
     "source_url": "https://youtu.be/ouqTeXGjFdk?si=jG8Yc0DaLbZceKqh",
     "video_id": "lkH1YM_hRqM",
     "video_url": "https://youtu.be/lkH1YM_hRqM",
-    "dedupe_source": "published_url_48h"
+    "dedupe_source": "published_url_48h",
+    "pipeline": "long-smart",
+    "delete_pending": true
   }
 }
