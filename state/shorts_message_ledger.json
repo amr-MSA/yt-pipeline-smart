@@ -338,5 +338,15 @@
     "source_url": "https://youtu.be/ouqTeXGjFdk?si=aL9YQVgMEW9n4e_2",
     "video_id": "lkH1YM_hRqM",
     "video_url": "https://youtu.be/lkH1YM_hRqM"
+  },
+  "6828354904:607": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 607,
+    "source_url": "https://youtu.be/ouqTeXGjFdk?si=jG8Yc0DaLbZceKqh",
+    "video_id": "lkH1YM_hRqM",
+    "video_url": "https://youtu.be/lkH1YM_hRqM",
+    "dedupe_source": "published_url_48h"
   }
 }
