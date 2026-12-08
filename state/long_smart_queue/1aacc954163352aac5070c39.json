@@ -35,8 +35,8 @@
         "ملف اليمن",
         "خسائر الحرب"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/JXNvMkKCrQo"
     },
     {
       "type": "shorts",
@@ -61,8 +61,8 @@
         "اتفاق السعودية والحوثي",
         "وقف القصف"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/Q28xAZlZi14"
     },
     {
       "type": "shorts",
@@ -87,8 +87,8 @@
         "الوضع السوري",
         "النفوذ الإيراني"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/5XIyZ_1fKH8"
     },
     {
       "type": "long",
@@ -113,8 +113,8 @@
         "تغريدة محذوفة",
         "إعلام سعودي"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/bd47o6WvS24"
     },
     {
       "type": "shorts",
@@ -138,8 +138,8 @@
         "الوضع المالي",
         "اقتصاد الخليج"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/Q7MsgAEiirg"
     },
     {
       "type": "shorts",
@@ -162,8 +162,8 @@
         "معاناة الشعب اليمني",
         "دماء اليمنيين"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/GBnULBY2hJc"
     },
     {
       "type": "shorts",
@@ -188,8 +188,8 @@
         "وساطة إيران",
         "وقف الهجمات"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/3hMRhekvIUQ"
     },
     {
       "type": "shorts",
@@ -214,8 +214,8 @@
         "مهرجانات السعودية",
         "أحداث الرياض"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/o9HoB828RFE"
     }
   ]
 }
