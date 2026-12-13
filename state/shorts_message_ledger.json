@@ -352,11 +352,12 @@
     "delete_pending": true
   },
   "6828354904:695": {
-    "status": "failed_retryable",
-    "stage": "source_check",
+    "status": "succeeded",
+    "stage": "queue_created",
     "chat_id": 6828354904,
     "message_id": 695,
     "source_url": "https://youtu.be/t97LTVC__8M?si=83FHh6Yl1qr0bp-u",
-    "error": "تعذر فحص/تنزيل المصدر قبل YouTube: ERROR: [youtube] t97LTVC__8M: Video unavailable. This content isn’t available."
+    "pipeline": "long-smart",
+    "delete_pending": false
   }
 }
