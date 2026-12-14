@@ -367,7 +367,9 @@
     "message_id": 712,
     "source_url": "https://www.youtube.com/live/uZl0XzkFWoY?si=U9wHudUO4Sq5ZS3W",
     "video_id": "YP7wGnH33Yg",
-    "video_url": "https://youtu.be/YP7wGnH33Yg"
+    "video_url": "https://youtu.be/YP7wGnH33Yg",
+    "pipeline": "long-smart",
+    "delete_pending": true
   },
   "6828354904:711": {
     "status": "succeeded",
