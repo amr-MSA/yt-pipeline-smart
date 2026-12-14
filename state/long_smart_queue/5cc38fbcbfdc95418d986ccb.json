@@ -1,0 +1,41 @@
+{
+  "video_id": "uZl0XzkFWoY",
+  "queue_id": "5cc38fbcbfdc95418d986ccb",
+  "request_key": "6828354904:712",
+  "created_at": "2026-12-13T22:14:01+00:00",
+  "fifo_order": 517522094,
+  "source_url": "https://www.youtube.com/live/uZl0XzkFWoY?si=U9wHudUO4Sq5ZS3W",
+  "source_title": "أخرجوا محمد بن سلمان من السرداب ومنعوه من السفر لإيطاليا وأمريكا",
+  "source_handle": "Yakathahplus",
+  "chat_id": 6828354904,
+  "part_index": 1,
+  "part_count": 8,
+  "file_index": 1,
+  "clips": [
+    {
+      "type": "shorts",
+      "start": 1873.14,
+      "end": 1933.45,
+      "title": "حضور القيادة في مباريات المنتخب السعودي بين الفوز والخسارة",
+      "description": "تناول ساخر لحضور وغياب المسؤولين في مباريات المنتخب السعودي المهمة كالأرجنتين وبولندا.",
+      "hashtags": [
+        "#المنتخب_السعودي",
+        "#الأرجنتين",
+        "#بولندا",
+        "#ميسي",
+        "#كأس_العالم",
+        "#كرة_القدم"
+      ],
+      "keywords": [
+        "مباراة الأرجنتين",
+        "المنتخب السعودي",
+        "بولندا",
+        "ميسي",
+        "كأس العالم",
+        "حضور المباريات"
+      ],
+      "status": "pending",
+      "youtube_url": null
+    }
+  ]
+}

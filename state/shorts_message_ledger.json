@@ -359,5 +359,23 @@
     "source_url": "https://youtu.be/t97LTVC__8M?si=83FHh6Yl1qr0bp-u",
     "pipeline": "long-smart",
     "delete_pending": false
+  },
+  "6828354904:712": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 712,
+    "source_url": "https://www.youtube.com/live/uZl0XzkFWoY?si=U9wHudUO4Sq5ZS3W",
+    "video_id": "YP7wGnH33Yg",
+    "video_url": "https://youtu.be/YP7wGnH33Yg"
+  },
+  "6828354904:711": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 711,
+    "source_url": "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35",
+    "video_id": "ndAdsoCGWK4",
+    "video_url": "https://youtu.be/ndAdsoCGWK4"
   }
 }
