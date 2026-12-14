@@ -379,5 +379,32 @@
     "source_url": "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35",
     "video_id": "ndAdsoCGWK4",
     "video_url": "https://youtu.be/ndAdsoCGWK4"
+  },
+  "6828354904:727": {
+    "status": "succeeded",
+    "stage": "queue_created",
+    "chat_id": 6828354904,
+    "message_id": 727,
+    "source_url": "https://www.youtube.com/live/uZl0XzkFWoY?si=U9wHudUO4Sq5ZS3W",
+    "pipeline": "long-smart",
+    "delete_pending": false
+  },
+  "6828354904:728": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 728,
+    "source_url": "https://youtu.be/0kt4fyZxsWc?si=yh4MUhzZKPk5K3ul",
+    "video_id": "DTjdAy4sy_A",
+    "video_url": "https://youtu.be/DTjdAy4sy_A"
+  },
+  "6828354904:729": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 729,
+    "source_url": "https://x.com/Wolveri07681751/status/2132431712944529516?s=19",
+    "video_id": "kcq2xkX2qIc",
+    "video_url": "https://youtu.be/kcq2xkX2qIc"
   }
 }

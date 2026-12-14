@@ -12,5 +12,19 @@
     "published_at": 1797209944,
     "url": "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35",
     "video_id": "ndAdsoCGWK4"
+  },
+  "https://x.com/Wolveri07681751/status/2132431712944529516?s=19": {
+    "canonical_url": "https://x.com/Wolveri07681751/status/2132431712944529516?s=19",
+    "expires_at": 1797455687,
+    "published_at": 1797282887,
+    "url": "https://x.com/Wolveri07681751/status/2132431712944529516?s=19",
+    "video_id": "kcq2xkX2qIc"
+  },
+  "https://youtube.com/watch?v=0kt4fyZxsWc": {
+    "canonical_url": "https://youtube.com/watch?v=0kt4fyZxsWc",
+    "expires_at": 1797455545,
+    "published_at": 1797282745,
+    "url": "https://youtu.be/0kt4fyZxsWc?si=yh4MUhzZKPk5K3ul",
+    "video_id": "DTjdAy4sy_A"
   }
 }
