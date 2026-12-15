@@ -408,11 +408,12 @@
     "video_url": "https://youtu.be/kcq2xkX2qIc"
   },
   "6828354904:761": {
-    "status": "failed_retryable",
-    "stage": "source_check",
+    "status": "succeeded",
+    "stage": "queue_created",
     "chat_id": 6828354904,
     "message_id": 761,
     "source_url": "https://www.youtube.com/live/YgBjZfLPaJo?si=upulE5FfB01NZMTt",
-    "error": "تعذر فحص/تنزيل المصدر قبل YouTube: ERROR: [youtube] YgBjZfLPaJo: Video unavailable. This content isn’t available."
+    "pipeline": "long-smart",
+    "delete_pending": false
   }
 }
