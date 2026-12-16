@@ -415,5 +415,14 @@
     "source_url": "https://www.youtube.com/live/YgBjZfLPaJo?si=upulE5FfB01NZMTt",
     "pipeline": "long-smart",
     "delete_pending": false
+  },
+  "6828354904:781": {
+    "status": "succeeded",
+    "stage": "queue_created",
+    "chat_id": 6828354904,
+    "message_id": 781,
+    "source_url": "https://www.youtube.com/live/YgBjZfLPaJo?si=upulE5FfB01NZMTt",
+    "pipeline": "long-smart",
+    "delete_pending": false
   }
 }
