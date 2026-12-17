@@ -189,8 +189,8 @@
         "رسالة إلى بن سلمان",
         "أحداث الرياض وصنعاء"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/redzJHEFJEE"
     },
     {
       "type": "long",
@@ -218,8 +218,8 @@
         "تقنيات الطيران المسير",
         "الإعلام الرقمي السعودي"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/w7w6XCpkG4Q"
     }
   ]
 }
