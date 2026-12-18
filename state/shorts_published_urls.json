@@ -1,30 +1,9 @@
 {
-  "https://www.youtube.com/live/uZl0XzkFWoY": {
-    "canonical_url": "https://www.youtube.com/live/uZl0XzkFWoY",
-    "expires_at": 1797382784,
-    "published_at": 1797209984,
-    "url": "https://www.youtube.com/live/uZl0XzkFWoY?si=U9wHudUO4Sq5ZS3W",
-    "video_id": "YP7wGnH33Yg"
-  },
-  "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35": {
-    "canonical_url": "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35",
-    "expires_at": 1797382744,
-    "published_at": 1797209944,
-    "url": "https://x.com/4lm0k/status/2132073094801981764/video/1?a=NnqSUQ-bTHuHbts17tg&s=35",
-    "video_id": "ndAdsoCGWK4"
-  },
-  "https://x.com/Wolveri07681751/status/2132431712944529516?s=19": {
-    "canonical_url": "https://x.com/Wolveri07681751/status/2132431712944529516?s=19",
-    "expires_at": 1797455687,
-    "published_at": 1797282887,
-    "url": "https://x.com/Wolveri07681751/status/2132431712944529516?s=19",
-    "video_id": "kcq2xkX2qIc"
-  },
-  "https://youtube.com/watch?v=0kt4fyZxsWc": {
-    "canonical_url": "https://youtube.com/watch?v=0kt4fyZxsWc",
-    "expires_at": 1797455545,
-    "published_at": 1797282745,
-    "url": "https://youtu.be/0kt4fyZxsWc?si=yh4MUhzZKPk5K3ul",
-    "video_id": "DTjdAy4sy_A"
+  "https://www.facebook.com/share/v/1KmYUZrNUJ": {
+    "canonical_url": "https://www.facebook.com/share/v/1KmYUZrNUJ",
+    "expires_at": 1797792779,
+    "published_at": 1797619979,
+    "url": "https://www.facebook.com/share/v/1KmYUZrNUJ/",
+    "video_id": "xgYm4JfmmJs"
   }
 }

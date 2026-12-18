@@ -433,5 +433,14 @@
     "source_url": "https://www.youtube.com/live/sX_mpOhitH4?si=_pMJMxIZS-XfWXkk",
     "pipeline": "long-smart",
     "delete_pending": false
+  },
+  "6828354904:826": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 826,
+    "source_url": "https://www.facebook.com/share/v/1KmYUZrNUJ/",
+    "video_id": "xgYm4JfmmJs",
+    "video_url": "https://youtu.be/xgYm4JfmmJs"
   }
 }
