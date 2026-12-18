@@ -34,8 +34,8 @@
         "تحليل سياسي",
         "أخبار السياسة"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/warRHw1BF64"
     },
     {
       "type": "shorts",
@@ -59,8 +59,8 @@
         "ظهور حكام الخليج",
         "الشارع العربي"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/kC2I3O3i0-w"
     },
     {
       "type": "shorts",
@@ -84,8 +84,8 @@
         "مباراة الاتحاد والأهلي",
         "نقاش سياسي"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/pYB-WHE1byY"
     },
     {
       "type": "shorts",
@@ -109,8 +109,8 @@
         "هجمات الرياض",
         "أحداث السعودية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/cy_fU0GPTHQ"
     },
     {
       "type": "shorts",
@@ -134,8 +134,8 @@
         "علاقات دبلوماسية",
         "تسريبات أمريكية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/qqjgTXHL5NE"
     },
     {
       "type": "shorts",
@@ -159,8 +159,8 @@
         "سياسة السعودية",
         "الإعلام الأمريكي"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/duTTYNVpVSM"
     },
     {
       "type": "shorts",
@@ -184,8 +184,8 @@
         "غياب ولي العهد",
         "أحداث الرياض"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/bPjW6bkninA"
     },
     {
       "type": "shorts",
@@ -209,8 +209,8 @@
         "روسيا 2018",
         "بوتين"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/F7v41U3-QlQ"
     }
   ]
 }
