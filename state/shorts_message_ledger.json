@@ -451,5 +451,15 @@
     "source_url": "https://www.youtube.com/live/hH0fOmZzWVk?si=MQl79ovTehRX3KI4",
     "pipeline": "long-smart",
     "delete_pending": false
+  },
+  "6828354904:890": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 890,
+    "source_url": "https://www.youtube.com/live/hH0fOmZzWVk?si=MQl79ovTehRX3KI4",
+    "video_id": null,
+    "video_url": null,
+    "dedupe_source": "published_url_48h"
   }
 }
