@@ -460,6 +460,8 @@
     "source_url": "https://www.youtube.com/live/hH0fOmZzWVk?si=MQl79ovTehRX3KI4",
     "video_id": null,
     "video_url": null,
-    "dedupe_source": "published_url_48h"
+    "dedupe_source": "published_url_48h",
+    "pipeline": "long-smart",
+    "delete_pending": true
   }
 }
