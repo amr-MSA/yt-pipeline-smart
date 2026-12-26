@@ -36,8 +36,8 @@
         "ضربات الرياض",
         "الصحافة العالمية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/Es8_aCxznzg"
     },
     {
       "type": "shorts",
@@ -61,8 +61,8 @@
         "السياسة السعودية",
         "الشرق الأوسط"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/CKn55TnSEto"
     },
     {
       "type": "shorts",
@@ -86,8 +86,8 @@
         "الوضع العسكري باليمن",
         "الحرب في اليمن"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/z6OhW5lMw80"
     },
     {
       "type": "shorts",
@@ -110,8 +110,8 @@
         "مفاوضات السعودية",
         "إطلاق سراح المعتقلين"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/UvkfrdgqLfQ"
     }
   ]
 }
