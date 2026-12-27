@@ -48,6 +48,7 @@ STATE_DIR = os.path.join(PROJECT_DIR, "state")
 DOWNLOAD_DIR = os.path.join(PROJECT_DIR, "downloads_long_smart")
 WORK_DIR = os.path.join(PROJECT_DIR, "work_long_smart")
 DAILY_LIMIT = 8  # حد نشر يومي منفصل خاص بخط long-smart فقط
+ISOLATED_MODE = False
 TRANSCRIPT_CHUNK_CHARS = 45000
 QUEUE_REPORT_PREFIX = "📋 تقرير ملفات /long"
 QUEUE_REPORT_MAX_CHARS = 3500
@@ -613,6 +614,7 @@ def run_daily_batch() -> None:
         chat_id = batch["chat_id"]
         marker = request_marker("long-smart", f"{queue_id}:{clip_index}")
         done, total = queue_utils.batch_progress(batch)
+        clip_number = clip_index + 1
         if prior_status == "uploading" and bool(clip.get("retry_attempted")):
             # بقيت محاولة اليوم السابق في حالة uploading بعد انقطاع؛ لا نعيدها.
             existing_id = recent_markers.get(marker)
@@ -638,9 +640,9 @@ def run_daily_batch() -> None:
                 if bot_token:
                     send_message(
                         bot_token, chat_id,
-                        f"✅ تم تأكيد نشر مقطع {done + 1}/{total} سابقًا:\n{video_url}",
+                        f"✅ تم تأكيد نشر مقطع {clip_number}/{total} سابقًا:\n{video_url}",
                     )
-                add_summary(chat_id, f"✅ مؤكد سابقًا: المقطع {done + 1}/{total} — {video_url}")
+                add_summary(chat_id, f"✅ مؤكد سابقًا: المقطع {clip_number}/{total} — {video_url}")
                 return "success"
 
             # الحالة الملتبسة تحصل على فرصة واحدة في اليوم التالي. إذا كانت
@@ -715,12 +717,12 @@ def run_daily_batch() -> None:
             if bot_token:
                 send_message(
                     bot_token, chat_id,
-                    f"✅ نُشر مقطع {done + 1}/{total}: "
+                    f"✅ نُشر مقطع {clip_number}/{total}: "
                     f"\"{title_for_upload}\" ({clip['type']}):\n{video_url}",
                 )
             add_summary(
                 chat_id,
-                f"✅ نُشر: المقطع {done + 1}/{total} — "
+                f"✅ نُشر: المقطع {clip_number}/{total} — "
                 f"\"{title_for_upload}\" — {video_url}",
             )
             return "success"
@@ -731,7 +733,7 @@ def run_daily_batch() -> None:
             current = queue_utils.get_clip_state(STATE_DIR, queue_id, clip_index) or {}
             current_status = current.get("status")
             if current_status == "published":
-                add_summary(chat_id, f"✅ النشر مؤكد للمقطع {done + 1}/{total}.")
+                add_summary(chat_id, f"✅ النشر مؤكد للمقطع {clip_number}/{total}.")
                 return "success"
 
             if publish_quota.is_quota_error(exc):
@@ -790,7 +792,7 @@ def run_daily_batch() -> None:
                     STATE_DIR, queue_id, clip_index, safe_label
                 )
                 message = (
-                    f"⏸️ نتيجة رفع المقطع {done + 1}/{total} غير مؤكدة؛ "
+                    f"⏸️ نتيجة رفع المقطع {clip_number}/{total} غير مؤكدة؛ "
                     "نُقل إلى قائمة الإعادة المؤقتة لليوم التالي، وسيستمر الملف بالمقاطع الباقية."
                 )
             else:
@@ -800,9 +802,22 @@ def run_daily_batch() -> None:
                 message = (
                     "⏭️ تم تخطي المقطع بعد فشلين مؤكدين؛ سيستمر الملف بالمقطع التالي."
                     if result_status == "skipped"
-                    else f"⏸️ فشل المقطع {done + 1}/{total} بشكل مؤكد؛ أُضيف لقائمة الإعادة المؤقتة لليوم التالي."
+                    else f"⏸️ فشل المقطع {clip_number}/{total} بشكل مؤكد؛ أُضيف لقائمة الإعادة المؤقتة لليوم التالي."
+                )
+            if ISOLATED_MODE:
+                message = (
+                    f"⏭️ فشل المقطع {clip_number}/{total} في المحاولة المعزولة؛ "
+                    "حُذف ملف المصدر المعزول ولن يُعاد تجريبه."
                 )
             report_failed(batch, clip_index, message)
+            if ISOLATED_MODE:
+                # الطابور المعزول يُجرّب مرة واحدة فقط؛ أي فشل يحذف ملفه
+                # كاملًا حتى لا يعيد المصدر غير الموثوق تعطيل التشغيل اليومي.
+                try:
+                    os.remove(batch_path)
+                except OSError:
+                    pass
+                return "isolated_failed"
             return "failed"
         finally:
             for filename in os.listdir(DOWNLOAD_DIR):
@@ -827,6 +842,9 @@ def run_daily_batch() -> None:
             if result == "success":
                 retry_successes += 1
             if result == "quota":
+                retry_stopped = True
+                break
+            if result == "isolated_failed":
                 retry_stopped = True
                 break
 
@@ -870,6 +888,8 @@ def run_daily_batch() -> None:
                     break
                 result = process_clip(queue_id, clip_index, retry_attempt=False)
                 if result == "quota":
+                    break
+                if result == "isolated_failed":
                     break
         elif not refreshed_batches:
             print("✅ لا توجد مقاطع مصدر متبقية بعد إنهاء إعادة المحاولة المؤقتة.")

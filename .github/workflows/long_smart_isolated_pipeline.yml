@@ -1,0 +1,75 @@
+name: Smart Channel - Isolated Long-Smart Publisher
+
+on:
+  schedule:
+    - cron: '45 4 * * *'   # 07:45 بتوقيت السعودية (بعد التشغيل العادي)
+  workflow_dispatch: {}
+
+concurrency:
+  group: long-smart-isolated-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-isolated-long-smart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Deno for yt-dlp EJS
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.3.0
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run isolated long-smart daily batch
+        working-directory: scripts
+        env:
+          SHORTS_BOT_TOKEN: ${{ secrets.SHORTS_BOT_TOKEN }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python isolated_long_smart_pipeline.py
+
+      - name: Commit isolated state
+        if: always()
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A state/long_smart_isolated_queue state/long_smart_isolated_quota.json || true
+          if git diff --cached --quiet; then
+            echo "لا تغييرات في الحالة المعزولة."
+            exit 0
+          fi
+          git commit -m "chore: update isolated long-smart state [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "تم رفع حالة الطابور المعزول."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase -X ours origin/main || {
+              git rebase --abort || true
+              git merge -X ours origin/main -m "merge isolated long-smart state"
+            }
+            sleep 3
+          done
+          echo "فشل رفع حالة الطابور المعزول." >&2
+          exit 1

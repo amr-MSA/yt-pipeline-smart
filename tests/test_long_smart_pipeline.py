@@ -432,6 +432,8 @@ class LongSmartPipelineTests(unittest.TestCase):
         self.assertEqual(uploaded_metadata[0][1], ["تاريخ", "قصة قصيرة"])
         notices = [message for message in sent if message.startswith("✅ نُشر مقطع ")]
         self.assertEqual(len(notices), len(expected_titles))
+        self.assertIn("✅ نُشر مقطع 1/2:", notices[0])
+        self.assertIn("✅ نُشر مقطع 2/2:", notices[1])
         summary = next(
             message for message in sent if message.startswith("📋 ملخص تشغيل Smart Long اليوم:")
         )
