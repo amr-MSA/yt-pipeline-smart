@@ -33,8 +33,13 @@
         "عمر بن عبد العزيز",
         "أخبار السعودية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "failed_retryable",
+      "youtube_url": null,
+      "confirmed_failures": 1,
+      "last_failure_date": "2026-12-27",
+      "failure_type": "DownloadError",
+      "retry_after_date": "2026-12-28",
+      "retry_attempted": false
     },
     {
       "type": "shorts",
@@ -57,8 +62,13 @@
         "أخبار الرياض",
         "السعودية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "failed_retryable",
+      "youtube_url": null,
+      "confirmed_failures": 1,
+      "last_failure_date": "2026-12-27",
+      "failure_type": "DownloadError",
+      "retry_after_date": "2026-12-28",
+      "retry_attempted": false
     },
     {
       "type": "long",
@@ -84,8 +94,13 @@
         "تقرير صحفي",
         "سياسة الشرق الأوسط"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "failed_retryable",
+      "youtube_url": null,
+      "confirmed_failures": 1,
+      "last_failure_date": "2026-12-27",
+      "failure_type": "DownloadError",
+      "retry_after_date": "2026-12-28",
+      "retry_attempted": false
     },
     {
       "type": "long",
@@ -110,8 +125,13 @@
         "بوتين وبن سلمان",
         "مباراة السعودية وروسيا"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "failed_retryable",
+      "youtube_url": null,
+      "confirmed_failures": 1,
+      "last_failure_date": "2026-12-27",
+      "failure_type": "DownloadError",
+      "retry_after_date": "2026-12-28",
+      "retry_attempted": false
     }
   ]
 }
