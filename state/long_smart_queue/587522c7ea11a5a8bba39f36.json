@@ -37,8 +37,8 @@
         "ضمانات أمنية",
         "الشرق الأوسط"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/XcgrJgf1mQ0"
     },
     {
       "type": "shorts",
@@ -64,8 +64,8 @@
         "السياسة الخارجية",
         "تصريحات"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/v20mGH0yBXA"
     }
   ]
 }
