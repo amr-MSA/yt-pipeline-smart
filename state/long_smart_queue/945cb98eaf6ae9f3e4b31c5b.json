@@ -36,8 +36,8 @@
         "تحليل ساخر",
         "الوطنجية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/ZfyJSQIyUeA"
     },
     {
       "type": "shorts",
@@ -60,8 +60,8 @@
         "حجب الحسابات",
         "شولوم"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/Md-UVj1iPWI"
     },
     {
       "type": "shorts",
@@ -84,8 +84,8 @@
         "اللغة الروسية والصينية",
         "القدرات العسكرية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/KmDQweqzGis"
     }
   ]
 }
