@@ -153,8 +153,8 @@
         "وظائف الاستخبارات",
         "نسبة البطالة"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/k90xqaV3IC8"
     },
     {
       "type": "shorts",
@@ -177,8 +177,8 @@
         "السياسة الخارجية",
         "واشنطن والرياض"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/vHWW_oGs9m0"
     },
     {
       "type": "long",
@@ -204,8 +204,8 @@
         "الحملات الرقمية",
         "المقاومة اللبنانية"
       ],
-      "status": "pending",
-      "youtube_url": null
+      "status": "published",
+      "youtube_url": "https://youtu.be/-hmNAIh3WOQ"
     }
   ],
   "isolated_from_queue_id": "07bd52aa5f90c3c44cdb2bb1",
