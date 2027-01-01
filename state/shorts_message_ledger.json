@@ -508,5 +508,14 @@
     "source_url": "https://www.facebook.com/share/r/1Cy3s2arqZ/",
     "video_id": "WrhMMCBxT2Q",
     "video_url": "https://youtu.be/WrhMMCBxT2Q"
+  },
+  "6828354904:1063": {
+    "status": "succeeded",
+    "stage": "uploaded",
+    "chat_id": 6828354904,
+    "message_id": 1063,
+    "source_url": "https://www.facebook.com/share/v/1CgLgFWwrD/",
+    "video_id": "nnxF7QhdAGU",
+    "video_url": "https://youtu.be/nnxF7QhdAGU"
   }
 }
