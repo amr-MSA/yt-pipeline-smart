@@ -1,5 +1,13 @@
 {
   "version": 1,
-  "date": "2027-01-01",
-  "clips": []
+  "date": "2027-01-02",
+  "clips": [
+    {
+      "queue_id": "7258db668647e539b4c7f1ab",
+      "clip_index": 5,
+      "status": "failed_retryable",
+      "retry_after_date": "2027-01-03",
+      "retry_attempted": false
+    }
+  ]
 }
